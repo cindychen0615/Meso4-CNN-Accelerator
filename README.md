@@ -5,10 +5,10 @@ An INT8 CNN accelerator in Verilog with four convolutional layers, two fully con
 這是深度學習硬體設計課程的團隊專案。輸入為一張 128 × 128 的 RGB 影像。加速器逐層執行卷積及全連接運算，最後比較兩個有號 INT32 分數，輸出類別 0 或 1。
 
 **我的貢獻**  
-我向團隊提出採用 row-stationary 資料流，並負責第一層卷積（Conv1）的 Verilog RTL 設計與功能驗證。我用 3 × 5 輸入視窗讓三個相鄰的輸出位置共用像素，以 3 × 3 PE 陣列進行乘加。完整運算組的峰值為每拍 9 次 MAC。
+提出採用 row-stationary 資料流，並負責第一層卷積（Conv1）的 Verilog RTL 設計與功能驗證。我用 3 × 5 輸入視窗讓三個相鄰的輸出位置共用像素，以 3 × 3 PE 陣列進行乘加。完整運算組的峰值為每拍 9 次 MAC。
 
 **團隊成果**  
-團隊整合六層 RTL。端到端測試共排程 15,011,872 次 MAC，逐筆比對 32,768 筆 Conv1 輸出，整體測試回報 0 筆錯誤。[原始 Vivado 實作報告](#vivado-results)顯示整體設計符合 30 ns 時脈約束。
+整合六層 RTL。端到端測試共排程 15,011,872 次 MAC，逐筆比對 32,768 筆 Conv1 輸出，整體測試回報 0 筆錯誤。[原始 Vivado 實作報告](#vivado-results)顯示整體設計符合 30 ns 時脈約束。
 
 ## 快速重跑功能模擬
 
