@@ -1,0 +1,119 @@
+MESO4 CONV1 + CONV2 + CONV3 + CONV4 + FC1 + FC2 TEST START
+Building independent reference feature maps
+Loading RGB image and all six layers' parameters
+Conv1 filter 0: outputs=4096 checksum=42496
+Conv1 filter 1: outputs=8192 checksum=74427
+Conv1 filter 2: outputs=12288 checksum=77754
+Conv1 filter 3: outputs=16384 checksum=51782
+Conv1 filter 4: outputs=20480 checksum=122431
+Conv1 filter 5: outputs=24576 checksum=240085
+Conv1 filter 6: outputs=28672 checksum=110821
+Conv1 filter 7: outputs=32768 checksum=334921
+Inter-layer transfer: 32768 bytes checked
+Conv2 filter 0: outputs=1024 checksum=79314
+Conv2 filter 1: outputs=2048 checksum=113323
+Conv2 filter 2: outputs=3072 checksum=100176
+Conv2 filter 3: outputs=4096 checksum=114816
+Conv2 filter 4: outputs=5120 checksum=127554
+Conv2 filter 5: outputs=6144 checksum=74766
+Conv2 filter 6: outputs=7168 checksum=89137
+Conv2 filter 7: outputs=8192 checksum=108060
+Conv2->Conv3 transfer: 8192 bytes checked
+Conv3 filter 0: outputs=256 checksum=24506
+Conv3 filter 1: outputs=512 checksum=31234
+Conv3 filter 2: outputs=768 checksum=26652
+Conv3 filter 3: outputs=1024 checksum=14109
+Conv3 filter 4: outputs=1280 checksum=32167
+Conv3 filter 5: outputs=1536 checksum=31279
+Conv3 filter 6: outputs=1792 checksum=27784
+Conv3 filter 7: outputs=2048 checksum=27554
+Conv3 filter 8: outputs=2304 checksum=21813
+Conv3 filter 9: outputs=2560 checksum=13578
+Conv3 filter 10: outputs=2816 checksum=26857
+Conv3 filter 11: outputs=3072 checksum=23879
+Conv3 filter 12: outputs=3328 checksum=31215
+Conv3 filter 13: outputs=3584 checksum=24848
+Conv3 filter 14: outputs=3840 checksum=29746
+Conv3 filter 15: outputs=4096 checksum=32512
+Conv3->Conv4 transfer: 4096 bytes checked
+Conv4 filter 0: outputs=16 checksum=2032
+Conv4 filter 1: outputs=32 checksum=2032
+Conv4 filter 2: outputs=48 checksum=2032
+Conv4 filter 3: outputs=64 checksum=1962
+Conv4 filter 4: outputs=80 checksum=2032
+Conv4 filter 5: outputs=96 checksum=2032
+Conv4 filter 6: outputs=112 checksum=1935
+Conv4 filter 7: outputs=128 checksum=2032
+Conv4 filter 8: outputs=144 checksum=2032
+Conv4 filter 9: outputs=160 checksum=2032
+Conv4 filter 10: outputs=176 checksum=2032
+Conv4 filter 11: outputs=192 checksum=1954
+Conv4 filter 12: outputs=208 checksum=2032
+Conv4 filter 13: outputs=224 checksum=2032
+Conv4 filter 14: outputs=240 checksum=2032
+Conv4 filter 15: outputs=256 checksum=2032
+Conv4->FC1 transfer: 256 bytes checked
+FC1 neuron 0: raw=-32943 relu=0 int8=0
+FC1 neuron 1: raw=-345 relu=0 int8=0
+FC1 neuron 2: raw=2704 relu=2704 int8=127
+FC1 neuron 3: raw=-2970 relu=0 int8=0
+FC1 neuron 4: raw=-96 relu=0 int8=0
+FC1 neuron 5: raw=1978 relu=1978 int8=123
+FC1 neuron 6: raw=-2020 relu=0 int8=0
+FC1 neuron 7: raw=509 relu=509 int8=31
+FC1 neuron 8: raw=777 relu=777 int8=48
+FC1 neuron 9: raw=-1460 relu=0 int8=0
+FC1 neuron 10: raw=-2906 relu=0 int8=0
+FC1 neuron 11: raw=4326 relu=4326 int8=127
+FC1 neuron 12: raw=-2147 relu=0 int8=0
+FC1 neuron 13: raw=-195 relu=0 int8=0
+FC1 neuron 14: raw=3027 relu=3027 int8=127
+FC1 neuron 15: raw=-2123 relu=0 int8=0
+FC1->FC2 transfer: 16 bytes checked
+FC2 neuron 0: logit=-3599
+FC2 neuron 1: logit=-1300
+Predicted class = 1
+Reading both final logit RAM locations
+====================================
+Conv1 INT8 outputs = 32768
+Conv1->Conv2 writes = 32768
+Conv2 INT8 outputs = 8192
+Conv2->Conv3 writes = 8192
+Conv3 INT8 outputs = 4096
+Conv3->Conv4 writes = 4096
+Conv4 INT8 outputs = 256
+Conv4->FC1 writes = 256
+FC1 weight config writes = 4096, bias config writes = 16
+FC1 raw outputs = 16
+FC1 ReLU checks = 16
+FC1 Requant checks = 16
+FC1 INT8 outputs = 16
+FC1->FC2 writes = 16
+FC2 weight config writes = 32, bias config writes = 2
+FC2 raw logits = 2
+FC2 INT32 outputs = 2
+Final RAM readback checks = 2
+FC2 memory reads = 4, MAC cycles = 4, clear cycles = 1
+FC2 child DONE pulses = 1, class_valid pulses = 1
+Top class_valid pulses = 1
+Final predicted class = 1
+FC1 zero outputs = 10
+FC1 outputs equal 127 = 3
+FC1 clipped outputs = 3
+FC1 MAC cycles = 256
+Conv4 zero outputs = 0
+Conv4 outputs equal 127 = 247
+Conv3 zero outputs = 403
+Conv3 outputs equal 127 = 2868
+Conv1 MACs = 3538944
+Conv2 MACs = 6553600
+Conv3 MACs = 3276800
+Conv4 MACs = 1638400
+FC1 MACs = 4096
+FC2 MACs = 32
+Total scheduled MACs = 15011872
+Conv1 starts = 1, Conv2 starts = 1, Conv3 starts = 1, Conv4 starts = 1, FC1 starts = 1, FC2 starts = 1, DONE pulses = 1
+Blocked external configuration cycles = 4
+Total errors = 0
+ALL MESO4 CONV1 CONV2 CONV3 CONV4 FC1 FC2 TESTS PASSED!
+====================================
